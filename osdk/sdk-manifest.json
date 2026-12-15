@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-932-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic9329",
+  "ontologySha256": "04dc1412ea5a8a00b71b71311095298c88a6330b6c0e2fdae78d0d668f91662c",
+  "ontologyMetadataSha256": "1c12d57eed458ff7c2945ab15c3b5cd709fbffea1ca4a3afe8911310e2f75ac6",
+  "sdkTreeSha256": "a4e7aacef4ff1505ca97416159b6d14c2a97110ef6501a629d7e52479d86c51f",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "a8f78de1d122928434d4e5efeccd11417b30ee0d7e8c1975539aff28d51edf31"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "14f6da8a651778f281a6416d184bc16c115d70fb28152be19b4d3ad7533bf944"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "046b6552094253e1193c16341c9ed8a6243f1cbecfd6d6161786a845ef962c65"
+    },
+    {
+      "path": "sdk/ontology/actions/finalizeOperationResumption.ts",
+      "sha256": "06dc3bd057e097eaaae37f72ead589248ef45e0dae3c375a5d56af8b564e6b7b"
+    },
+    {
+      "path": "sdk/ontology/actions/issueOperationHold.ts",
+      "sha256": "0d7c531eeb11f784ce1d3a62bfeace187e1660493096582b39b24e52fc0bc0ff"
+    },
+    {
+      "path": "sdk/ontology/actions/recordEgressScreening.ts",
+      "sha256": "788c0dd266390781530c25e677f227831c78564647c131e35e2420c1d03e3f52"
+    },
+    {
+      "path": "sdk/ontology/actions/registerVenueProfile.ts",
+      "sha256": "604f0c8fb5e11cb67c99f689c9848561beda385924b049d5e47a113c3b703ad2"
+    },
+    {
+      "path": "sdk/ontology/actions/submitRegulatoryAssessment.ts",
+      "sha256": "02bd6a84db54a971ef8e5fbd5d1c4f3b7c591b1231da70533de961d81dd98383"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "4e3af76f5eb88b54fde0eb6018dad68b54fe3636710a1522caf3e20fded5e523"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "2753a9a61f2c3f2778fcd2bdf28498ab4d5d5a82e617b6edd2e062827ca737d8"
+    },
+    {
+      "path": "sdk/ontology/objects/BookingIntake.ts",
+      "sha256": "88f6e52c5b93876226c41a5c9a94b0af9b1261533becc77bba37b86ccd1ce8ef"
+    },
+    {
+      "path": "sdk/ontology/objects/EmergencyEgressScreening.ts",
+      "sha256": "1ebee86851d522db40c30a8aa64d8877fe33145bc3815bc064044ef477dfcc56"
+    },
+    {
+      "path": "sdk/ontology/objects/OperationHold.ts",
+      "sha256": "fa6a58aac7d74a3851d3f13131a81fb515e72411e71e35e3729a1ffba03ef4cb"
+    },
+    {
+      "path": "sdk/ontology/objects/OperationResumption.ts",
+      "sha256": "d0e153e6d0fb0fc8ccd12325f721719ee0b92d1b699618a721f808ec752afb6e"
+    },
+    {
+      "path": "sdk/ontology/objects/RegulatoryAssessment.ts",
+      "sha256": "aea8b27b6530724f394e92dcdbcff0ea71b87626491edc05ecef70492188402a"
+    },
+    {
+      "path": "sdk/ontology/objects/VenueProfile.ts",
+      "sha256": "856e4212e1f51e310e37979c375d8ef7bed5d62fce95b3b55787b5b9d9c4e77e"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
