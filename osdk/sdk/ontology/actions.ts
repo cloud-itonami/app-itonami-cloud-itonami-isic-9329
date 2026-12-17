@@ -1,5 +1,3 @@
-export { finalizeOperationResumption } from './actions/finalizeOperationResumption.js';
-export { issueOperationHold } from './actions/issueOperationHold.js';
-export { recordEgressScreening } from './actions/recordEgressScreening.js';
-export { registerVenueProfile } from './actions/registerVenueProfile.js';
-export { submitRegulatoryAssessment } from './actions/submitRegulatoryAssessment.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
