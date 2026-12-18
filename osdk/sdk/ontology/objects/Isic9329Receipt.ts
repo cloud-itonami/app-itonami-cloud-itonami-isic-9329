@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { VenueProfile } from './VenueProfile.js';
+import type { Isic9329SchemeEntry } from './Isic9329SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,31 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace BookingIntake {
+export namespace Isic9329Receipt {
   export type PropertyKeys =
-    | 'capacityAllocated'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'patronName'
-    | 'paymentConfirmed'
-    | 'sessionDate'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly venue: $SingleLinkAccessor<VenueProfile>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic9329SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapacityAllocated'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capacityAllocated: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,12 +58,6 @@ export namespace BookingIntake {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -73,21 +70,39 @@ export namespace BookingIntake {
     /**
      *   property status: active
      *
-     *   display name: 'PatronName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly patronName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PaymentConfirmed'
+     *   display name: 'ReceiptId'
      */
-    readonly paymentConfirmed: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SessionDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sessionDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,38 +115,44 @@ export namespace BookingIntake {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<BookingIntake, BookingIntake.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic9329Receipt, Isic9329Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BookingIntake.Props = keyof BookingIntake.Props,
-  > = $Osdk.Instance<BookingIntake, OPTIONS, K>;
+    K extends keyof Isic9329Receipt.Props = keyof Isic9329Receipt.Props,
+  > = $Osdk.Instance<Isic9329Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BookingIntake.Props = keyof BookingIntake.Props,
+    K extends keyof Isic9329Receipt.Props = keyof Isic9329Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface BookingIntake extends $ObjectTypeDefinition {
+export interface Isic9329Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'BookingIntake';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic9329Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: BookingIntake.ObjectSet;
-    props: BookingIntake.Props;
-    linksType: BookingIntake.Links;
-    strictProps: BookingIntake.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'BookingIntake';
-    description: 'A patron booking or admission record for a recreation venue activity session.';
-    displayName: 'Booking Intake';
+    objectSet: Isic9329Receipt.ObjectSet;
+    props: Isic9329Receipt.Props;
+    linksType: Isic9329Receipt.Links;
+    strictProps: Isic9329Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic9329Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-9329.';
+    displayName: 'ISIC-9329 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,24 +160,24 @@ export interface BookingIntake extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      venue: $ObjectMetadata.Link<VenueProfile, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic9329SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CapacityAllocated'
+       *   display name: 'CanonicalTargetId'
        */
-      capacityAllocated: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,12 +193,6 @@ export interface BookingIntake extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -190,21 +205,39 @@ export interface BookingIntake extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PatronName'
+       *   display name: 'OntologyVerificationState'
        */
-      patronName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PaymentConfirmed'
+       *   display name: 'ReceiptId'
        */
-      paymentConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      sessionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,22 +250,28 @@ export interface BookingIntake extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.BookingIntake';
+    rid: 'ri.Isic9329Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const BookingIntake = {
+export const Isic9329Receipt = {
   type: 'object',
-  apiName: 'BookingIntake',
+  apiName: 'Isic9329Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.BookingIntake',
+    rid: 'ri.Isic9329Receipt',
   },
-} satisfies BookingIntake & { internalDoNotUseMetadata: { rid: string } } as BookingIntake;
+} satisfies Isic9329Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic9329Receipt;
